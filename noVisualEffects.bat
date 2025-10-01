@@ -1,29 +1,28 @@
 @echo off
-REM Batch script to disable Windows transparency effects and animation effects (more reliable method)
-REM Run as administrator
+REM Batch script to disable Windows transparency effects and window animations
+REM Run as the current user (admin not required for these keys)
 
 :: Disable Transparency Effects
-REG ADD "HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" /v EnableTransparency /t REG_DWORD /d 0 /f
-IF ERRORLEVEL 1 (
+REG ADD "HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" /v EnableTransparency /t REG_DWORD /d 0 /f >nul 2>&1
+if errorlevel 1 (
     echo ERROR: Failed to disable transparency effects.
-) ELSE (
+) else (
     echo Transparency effects disabled successfully.
 )
 
-:: Disable Animation Effects via Visual Effects Settings (Performance Options)
-REM This disables most UI animations by setting 'VisualFXSetting' to 2 (Adjust for best performance)
-REG ADD "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects" /v VisualFXSetting /t REG_DWORD /d 2 /f
-IF ERRORLEVEL 1 (
-    echo ERROR: Failed to disable animation effects.
-) ELSE (
-    echo Animation effects disabled successfully.
+:: Disable window animations by setting MinAnimate to 0
+REG ADD "HKCU\Control Panel\Desktop\WindowMetrics" /v MinAnimate /t REG_SZ /d 0 /f >nul 2>&1
+if errorlevel 1 (
+    echo ERROR: Failed to disable window animations.
+) else (
+    echo Window animations disabled successfully.
 )
 
-REM Inform the system to refresh settings:
+REM Refresh system parameters to apply changes
 echo Refreshing system settings...
 RUNDLL32.EXE user32.dll,UpdatePerUserSystemParameters ,1 ,True
 
 echo.
-echo Please sign out and sign back in (or restart) for all changes to take effect.
+echo Please sign out and sign back in (or restart) for changes to take full effect.
 pause
 exit /b 0
