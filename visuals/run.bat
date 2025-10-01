@@ -1,0 +1,1 @@
+powershell -c .\windowanim.ps1 $false
