@@ -20,3 +20,4 @@ echo Sprawdzenie statusu BitLocker zostało zakończone.
 pause
 
 ENDLOCAL
+exit /b 0
