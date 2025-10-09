@@ -4,7 +4,7 @@ setlocal
 :: Define variables for Windows Settings
 set "settingsPath=ms-settings:"
 set "shortcutName=Settings"
-set "shortcutPath=C:\Users\Klaudiusz\AppData\Microsoft\Windows\Start Menu\Programs\%shortcutName%.lnk"
+set "shortcutPath=C:\Users\%1\AppData\Microsoft\Windows\Start Menu\Programs\%shortcutName%.lnk"
 
 :: Create a temporary VBScript to create the shortcut
 (

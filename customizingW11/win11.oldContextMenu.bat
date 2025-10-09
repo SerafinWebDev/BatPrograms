@@ -17,3 +17,4 @@ if %errorlevel% EQU 0 (
 
 endlocal
 pause
+exit /b 0
