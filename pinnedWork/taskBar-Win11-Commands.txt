@@ -1,0 +1,44 @@
+Restore the old Context Menu in Windows 11
+
+    Right-click the Start button and choose Windows Terminal.
+    Copy the command from below, paste it into the Windows Terminal Window, and press Enter.
+
+reg.exe add "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" /f /ve
+
+
+==========
+
+Task barOn left
+
+New-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "TaskbarAl" -Value 0 -Force
+
+======
+
+
+list of instlled apps
+
+Get-StartApps
+
+
+
+$installedapps = Get-AppxPackage
+
+$aumidList = @()
+foreach ($app in $installedapps)
+{
+    foreach ($id in (Get-AppxPackageManifest $app).package.applications.application.id)
+    {
+        $aumidList += $app.packagefamilyname + "!" + $id
+    }
+}
+
+$aumidList
+
+
+========= 
+
+przejscie do visual effects
+
+ms-settings:easeofaccess-visualeffects 
+
+
